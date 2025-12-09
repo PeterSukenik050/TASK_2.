@@ -1,0 +1,118 @@
+---
+title: "Task 2"
+author: "Súkeník Peter"
+date: "2025-12-09"
+output: html_document
+---
+
+##TASK 2: Subsetting & Missing Data
+
+### 2.1. Querying Vectors
+
+```{r}
+# 2.1.1. Sequence vector
+
+# 3rd element
+
+third_el <- s_vector[3]
+third_el
+
+# elements 2 to 5
+
+two_five <- s_vector[2:5]
+two_five
+
+# values greater than 20
+
+greater_20 <- s_vector[s_vector > 20]
+greater_20
+
+# 2.1.2. Logical vector
+
+# TRUE values
+
+true_vl <- l_vector[l_vector]
+true_vl
+
+# index of TRUE positions
+
+true_pst <- which(l_vector)
+true_pst
+```
+
+### 2.2 Querying Your "Universe" List
+```{r}
+# Using the $ operator
+
+T_list$T_descript
+
+# Extracting matrix with [[]]
+
+T_list[["m"]]
+
+# Second element of num_vector
+
+T_list[["num_vector"]][2]
+```
+
+### 2.3. Investigating Your Data Frame
+```{r}
+# First 3 rows
+
+head(cities_data, 3)
+
+# 4th row, 1st column
+
+cities_data[4, 1]
+
+# UNESCO column
+
+cities_data$UNESCO
+```
+
+### 2.4. Handling "Corrupted" Data (`NA`)
+```{r}
+# Copying data
+
+df_corrupted <- cities_data
+
+# Inserting NA values
+
+df_corrupted[2, "Area"] <- NA
+df_corrupted[5, "Population"] <- NA
+df_corrupted[6, "UNESCO"] <- NA
+
+# Count all NA values
+
+sum(is.na(df_corrupted))
+
+# Count NA in each column
+
+colSums(is.na(df_corrupted))
+
+# Mean of population with NA (returns NA)
+
+mean(df_corrupted$Population)
+
+# Mean without NA values
+
+mean(df_corrupted$Population, na.rm = TRUE)
+
+# Remove rows with NA
+
+df_clean <- na.omit(df_corrupted)
+df_clean
+```
+
+### 2.5. Bonus Challenge which
+```{r}
+# Highest population
+
+highest_pop_index <- which.max(cities_data$Population)
+cities_data[highest_pop_index, ]
+
+# Lowest density
+
+lowest_density_index <- which.min(cities_data$Density)
+cities_data[lowest_density_index, ]
+```
